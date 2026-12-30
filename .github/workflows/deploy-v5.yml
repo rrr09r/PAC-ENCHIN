@@ -1,0 +1,27 @@
+name: Deploy PAC-ENCHIN v5
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v5.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip v5 over index.html and clean up
+        run: |
+          mkdir -p /tmp/pkg
+          unzip -o pac-enchin-deploy-v5.zip -d /tmp/pkg
+          find /tmp/pkg -type f | head -n 50
+          SRC=$(dirname "$(find /tmp/pkg -name index.html | head -n 1)")
+          echo "Source dir: $SRC"
+          cp -R "$SRC"/. .
+          rm -f pac-enchin-deploy-v5.zip
+          rm -f .github/workflows/deploy-v5.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy PAC-ENCHIN v5 fix player sprites"
+          git push
