@@ -1,0 +1,23 @@
+name: deploy-v4
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v4.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and deploy
+        run: |
+          unzip -o pac-enchin-deploy-v4.zip
+          ls -la
+          rm -f pac-enchin-deploy-v4.zip
+          rm -f .github/workflows/deploy-v4.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy PAC-ENCHIN v4 fix life icons" || echo "nothing to commit"
+          git push
