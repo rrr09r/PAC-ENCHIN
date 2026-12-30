@@ -1354,7 +1354,7 @@ function updateHud(force){
     var lifeImgs=$("hudLives").querySelectorAll("img.life");
     for(var i=0;i<lifeImgs.length;i++){
       var lifeKey="assets/enchin-"+selectedChar+"-closed.png";
-      var want=(typeof ASSET_DATA!=="undefined"&&ASSET_DATA[lifeKey])||lifeKey;
+      var want=(typeof ASSET_DATA!=="undefined"&&ASSET_DATA[lifeKey])||lifeImgs[i].getAttribute("src")||lifeKey;
       if(lifeImgs[i].getAttribute("src")!==want) lifeImgs[i].src=want;
       lifeImgs[i].style.display=i<spares?"":"none";
     }
